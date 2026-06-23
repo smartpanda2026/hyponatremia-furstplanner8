@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hyponatremia Protocol - Complete</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 8px; background: #eef2f7; font-size: 14px; color: #2c3e50; }
+        .container { max-width: 1500px; margin: 0 auto; background: white; padding: 14px; border-radius: 8px; }
+        h1 { color: #1a5276; font-size: 1.3em; margin: 0 0 2px 0; }
+        h2 { font-size: 1em; margin: 8px 0 4px 0; border-bottom: 2px solid #eee; padding-bottom: 4px; }
+        h3 { font-size: 0.9em; margin: 0 0 6px 0; }
+        h4 { font-size: 0.85em; margin: 0 0 4px 0; }
+        .subtitle { color: #888; font-size: 0.75em; margin-bottom: 10px; }
+
+        .layout { display: grid; grid-template-columns: 300px 1fr 300px; gap: 10px; }
+        @media (max-width: 1200px) { .layout { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 800px) { .layout { grid-template-columns: 1fr; } }
+
+        .card { background: #fafbfc; border: 1px solid #ddd; border-radius: 8px; padding: 12px; margin-bottom: 8px; }
+        .card-yellow { background: #fffdf5; border: 2px solid #f0c040; border-left: 5px solid #e67e22; }
+        .card-yellow h3 { color: #c0392b; }
+        .card-blue { background: #f5f9fc; border: 2px solid #85c1e9; border-left: 5px solid #2980b9; }
+        .card-green { background: #f5fdf8; border: 2px solid #82e0aa; border-left: 5px solid #27ae60; }
+        .card-green h3 { color: #1e8449; }
+        .card-purple { border-left: 5px solid #8e44ad; background: #faf5ff; }
+
+        label { display: block; font-size: 0.72em; font-weight: 700; color: #555; margin-top: 4px; text-transform: uppercase; }
+        input, select { width: 100%; padding: 6px 7px; border: 1px solid #ccc; border-radius: 4px; font-size: 0.85em; margin-top: 2px; font-family: inherit; }
+        input[type="range"] { width: 100%; margin: 4px 0; padding: 0; }
+
+        button { padding: 8px 14px; border: none; border-radius: 5px; cursor: pointer; font-weight: 700; font-size: 0.82em; color: white; font-family: inherit; }
+        button:hover { opacity: 0.9; }
+        .btn-red { background: #e74c3c; } .btn-blue { background: #2980b9; } .btn-green { background: #27ae60; }
+        .btn-orange { background: #e67e22; } .btn-purple { background: #8e44ad; }
+        .btn-block { width: 100%; margin-top: 6px; padding: 10px; }
+
+        .row { display: flex; gap: 6px; } .row > div { flex: 1; }
+
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; font-size: 0.78em; }
+        .info-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; font-size: 0.78em; }
+        .info-item { background: white; padding: 6px; border-radius: 4px; border: 1px solid #eee; text-align: center; }
+        .info-item strong { display: block; font-size: 0.7em; color: #888; }
+        .info-item span { font-weight: 700; }
+        .highlight { background: #fff5f5; border: 2px solid #e74c3c; }
+        .highlight span { color: #c0392b; }
+
+        .big-num { font-size: 2em; font-weight: 800; text-align: center; padding: 8px; border-radius: 6px; }
+        .big-num.green { background: #eafaf1; color: #1e8449; }
+        .big-num.red { background: #ffeaea; color: #c0392b; }
+
+        .rate-box { font-size: 1.4em; font-weight: 800; text-align: center; padding: 10px; border: 2px dashed #2980b9; border-radius: 6px; margin: 6px 0; color: #1a5276; }
+        .rate-box.red { border-color: #e74c3c; color: #c0392b; background: #fff5f5; }
+        .rate-box.green { border-color: #27ae60; color: #1e8449; background: #eafaf1; }
+
+        .alert { padding: 8px 10px; border-radius: 5px; margin: 5px 0; font-size: 0.76em; font-weight: 600; }
+        .alert-red { background: #ffeaea; border-left: 4px solid #e74c3c; color: #922b21; }
+        .alert-blue { background: #eaf2f8; border-left: 4px solid #2980b9; color: #1a5276; }
+        .alert-green { background: #eafaf1; border-left: 4px solid #27ae60; color: #1e8449; }
+
+        .step { display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: #e74c3c; color: white; text-align: center; line-height: 22px; font-weight: 800; font-size: 0.75em; margin-right: 4px; }
+        .calc-box { background: #f8f9fa; padding: 6px 8px; border-radius: 4px; font-size: 0.73em; font-family: 'Courier New', monospace; margin: 4px 0; }
+        .teach-box { background: #fff5f5; border: 1px solid #f5c6cb; padding: 6px 8px; border-radius: 4px; font-size: 0.73em; color: #922b21; margin: 4px 0; }
+
+        .table-box { max-height: 400px; overflow-y: auto; border: 1px solid #ddd; border-radius: 5px; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.68em; }
+        th { background: #2c3e50; color: white; padding: 5px 3px; font-size: 0.68em; position: sticky; top: 0; z-index: 5; }
+        td { padding: 3px 2px; border-bottom: 1px solid #eee; text-align: center; vertical-align: top; }
+        .row-danger { background: #ffeaea !important; }
+        .row-warning { background: #fef9e7 !important; }
+        .row-success { background: #eafaf1 !important; }
+        .inp-na { width: 50px; padding: 2px; text-align: center; font-weight: 700; border: 1px solid #ccc; border-radius: 3px; font-size: 0.85em; }
+
+        .strategy-tabs { display: flex; gap: 4px; margin-bottom: 8px; }
+        .strategy-tab { flex: 1; padding: 12px 8px; text-align: center; cursor: pointer; border: 2px solid #ddd; border-radius: 6px; font-weight: 700; font-size: 0.85em; background: white; transition: all 0.2s; }
+        .strategy-tab:hover { background: #f8f9fa; }
+        .strategy-tab.active-bolus { background: #ffeaea; border-color: #e74c3c; color: #c0392b; box-shadow: 0 0 0 2px rgba(231,76,60,0.2); }
+        .strategy-tab.active-steady { background: #eafaf1; border-color: #27ae60; color: #1e8449; box-shadow: 0 0 0 2px rgba(39,174,96,0.2); }
+
+        .graph-wrapper { background: white; border: 1px solid #ddd; border-radius: 8px; padding: 12px; margin: 8px 0; }
+        .graph-container { position: relative; width: 100%; height: 260px; }
+        .graph-svg { width: 100%; height: 100%; }
+        .legend-row { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.7em; margin-bottom: 4px; }
+        .legend-item { display: flex; align-items: center; gap: 4px; }
+        .legend-line { width: 24px; height: 3px; border-radius: 2px; }
+        .legend-dash { width: 24px; height: 0; border-top: 2px dashed; }
+
+        .dose-tag { background: #fef9e7; border: 1px solid #f9e79f; padding: 3px 7px; border-radius: 3px; font-weight: 700; display: inline-block; }
+        .label-eu { background: #003399; color: #ffcc00; padding: 2px 6px; border-radius: 6px; font-size: 0.65em; font-weight: 700; display: inline-block; }
+        .label-warn { background: #e74c3c; color: white; padding: 2px 6px; border-radius: 6px; font-size: 0.65em; font-weight: 700; display: inline-block; }
+        .label-spot { background: #d5f5e3; color: #1e8449; padding: 2px 6px; border-radius: 8px; font-size: 0.65em; font-weight: 700; display: inline-block; }
+        .label-24h { background: #d6eaf8; color: #1a5276; padding: 2px 6px; border-radius: 8px; font-size: 0.65em; font-weight: 700; display: inline-block; }
+        .therapy-card { background: white; border: 1px solid #ddd; border-radius: 8px; padding: 14px; margin: 6px 0; }
+        .therapy-card h4 { margin: 0 0 8px 0; font-size: 0.9em; padding-bottom: 6px; border-bottom: 1px solid #eee; }
+        .therapy-card ul { margin: 4px 0; padding-left: 18px; font-size: 0.78em; }
+        .therapy-card li { margin: 2px 0; }
+
+        .rescue-detail { text-align: left; font-size: 0.67em; line-height: 1.4; padding: 4px 6px; }
+        .rescue-over { color: #922b21; }
+        .rescue-under { color: #7d6608; }
+        .rescue-ok { color: #1e8449; }
+        .formula-line { font-family: 'Courier New', monospace; background: #f8f9fa; padding: 2px 4px; border-radius: 2px; display: inline-block; margin: 1px 0; font-size: 0.95em; }
+        .order-step { display: block; margin: 2px 0; padding-left: 6px; border-left: 2px solid #ddd; }
+        .order-step.red { border-left-color: #e74c3c; }
+        .order-step.orange { border-left-color: #e67e22; }
+        .order-step.green { border-left-color: #27ae60; }
+        
+        .full-width { grid-column: 1 / -1; }
+        .comparison-table { width: 100%; font-size: 0.73em; }
+        .comparison-table th { padding: 6px 8px; }
+        .comparison-table td { padding: 5px 8px; text-align: left; }
+        .comparison-table tr:nth-child(even) { background: #f8f9fa; }
+        .comparison-table .pref-row { background: #eafaf1; }
+        .comparison-table .warn-row { background: #ffeaea; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🧂 Hyponatremia Treatment Protocol</h1>
+    <p class="subtitle">🇪🇺 ESE 2014 | 🚨 Bolus OR 💧 Steady | 🛑 Detailed ODS Rescue | ⚡ Catch-Up (≥1 below target) | 💊 Complete 2nd-Line Guide | 💧 Furst | 📈 Graph</p>
+
+    <div class="layout">
+        <!-- LEFT -->
+        <div>
+            <div class="card"><h3>👤 Patient</h3>
+                <label>Sex</label><select id="sex"><option value="male">Male</option><option value="female" selected>Female</option></select>
+                <div class="row"><div><label>Age</label><input type="number" id="age" value="58"></div><div><label>Weight (kg)</label><input type="number" id="weight" value="62"></div></div>
+                <div style="margin-top:4px;"><strong>TBW:</strong> <span id="tbwDisplay" style="color:#2980b9;">31.0 L</span></div>
+            </div>
+            <div class="card"><h3>🎚️ Initial Na⁺</h3>
+                <input type="range" id="naSlider" min="100" max="130" value="108" step="0.5">
+                <div style="text-align:center;font-size:1.8em;font-weight:800;"><span id="naDisplay">108.0</span> mmol/L</div>
+                <label>Duration</label><select id="timing"><option value="chronic" selected>Chronic (>48h)</option><option value="acute">Acute (<48h)</option></select>
+                <label>Symptoms</label><select id="symptoms"><option value="severe">Severe</option><option value="moderate" selected>Moderate</option><option value="mild">Mild</option></select>
+                <div style="margin-top:4px;"><strong>Target:</strong> <span style="color:#27ae60;">120 @ 48h → 122-125 @ 72h</span></div>
+            </div>
+            <div class="card"><h3>🩺 Strategy</h3>
+                <div class="strategy-tabs">
+                    <div class="strategy-tab active-bolus" id="tabBolus" onclick="setStrategy('bolus')">🚨<br><strong>Bolus First</strong></div>
+                    <div class="strategy-tab" id="tabSteady" onclick="setStrategy('steady')">💧<br><strong>Steady Infusion</strong></div>
+                </div>
+                <div id="strategyMsg" style="margin-top:6px;font-size:0.73em;padding:6px 8px;border-radius:4px;"></div>
+            </div>
+        </div>
+
+        <!-- MIDDLE -->
+        <div id="middleCol"></div>
+
+        <!-- RIGHT -->
+        <div>
+            <div class="card card-blue"><h3>💧 Phase 1 (0→48h)</h3><button onclick="updateAll()" class="btn-blue btn-block">🔄 Calculate</button><div id="infusionResult" style="margin-top:6px;"></div></div>
+            <div class="card card-green"><h3>🌿 Phase 2 (48→72h)</h3>
+                <div class="row"><div><label>Na⁺ 48h</label><input type="number" id="maintNa48" value="120"></div><div><label>Target 72h</label><input type="number" id="maintTarget72" value="123" min="120" max="125"></div></div>
+                <button onclick="updateAll()" class="btn-green btn-block">🌿 Calculate</button><div id="maintenanceResult" style="margin-top:6px;"></div>
+            </div>
+            <div class="card" style="border:2px solid #e67e22;"><h3 style="color:#e67e22;">⚡ Catch-Up</h3>
+                <div class="row"><div><label>Current Na⁺</label><input type="number" id="catchNa" value="108"></div><div><label>Target Hr</label><input type="number" id="catchHr" value="12"></div></div>
+                <label>Window</label><select id="catchWindow"><option value="2">2h</option><option value="3" selected>3h</option><option value="4">4h</option></select>
+                <button onclick="updateAll()" class="btn-orange btn-block">⚡ Calculate</button><div id="catchUpResult" style="margin-top:6px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RESCUE -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0;">
+        <div class="card" style="border-left:5px solid #e74c3c;background:#fff5f5;"><h3 style="color:#c0392b;">🛑 ODS Rescue</h3><div style="font-size:0.73em;">❶ STOP 3% | ❷ D5W=(Excess×TBW)÷Na⁺×1000mL | ❸ DDAVP 1-2mcg IV | ❹ Recheck q1h</div></div>
+        <div class="card" style="border-left:5px solid #e67e22;background:#fffdf5;"><h3 style="color:#e67e22;">⚡ Undercorrection (≥1 below target)</h3><div style="font-size:0.73em;">≥1 below: ↑ rate/bolus | 1-3: Aggressive catch-up | >3: Bolus + ↑ rate | Check Furst</div></div>
+    </div>
+
+    <!-- SUMMARY -->
+    <div id="summaryAlert" class="alert alert-blue"></div>
+
+    <!-- GRAPH -->
+    <div class="graph-wrapper">
+        <h3 style="margin:0 0 2px 0;font-size:0.9em;">📈 Na⁺ Trajectory</h3>
+        <div class="legend-row">
+            <span class="legend-item"><span class="legend-line" style="background:#2980b9;"></span> Target</span>
+            <span class="legend-item"><span class="legend-dash" style="border-color:#e74c3c;"></span> ODS</span>
+            <span class="legend-item"><span class="legend-dash" style="border-color:#e67e22;"></span> Lower</span>
+            <span class="legend-item"><span style="color:#e74c3c;">●</span> Actual</span>
+        </div>
+        <div class="graph-container"><svg class="graph-svg" id="graphSvg" viewBox="0 0 900 260"></svg></div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="card"><h3>📊 Serial Na⁺ Tracking — Detailed Rescue Calculations</h3>
+        <div class="table-box"><table><thead><tr><th>Time</th><th>Hr</th><th>Target</th><th>Upper</th><th>Lower</th><th>Actual</th><th>Δ</th><th>Status</th><th style="min-width:400px;">📋 Detailed Rescue / Adjustment Orders</th></tr></thead><tbody id="tableBody"></tbody></table></div>
+        <div style="margin-top:6px;"><button onclick="updateAll()" class="btn-green">📊 Refresh</button> <button onclick="clearData()" class="btn-orange">🗑️ Clear</button></div>
+    </div>
+
+    <!-- FURST -->
+    <div class="card card-purple" style="margin-top:8px;">
+        <h3 style="color:#8e44ad;">💧 Furst Equation — Free Water Restriction Guide</h3>
+        <p style="font-size:0.75em;color:#666;margin-bottom:6px;"><strong>Ratio = (Urine Na⁺ + Urine K⁺) ÷ Plasma Na⁺</strong></p>
+        <div style="background:#f5fdf8;border:1px solid #82e0aa;border-radius:6px;padding:10px;margin-bottom:6px;">
+            <h4 style="color:#1e8449;margin:0 0 4px 0;">🔬 SPOT Urine <span class="label-spot">SINGLE VOID</span></h4>
+            <div class="row"><div><label>Urine Na⁺</label><input type="number" id="furstUNa" value="85"></div><div><label>Urine K⁺</label><input type="number" id="furstUK" value="40"></div><div><label>Plasma Na⁺</label><input type="number" id="furstPNa" value="108"></div></div>
+        </div>
+        <div style="background:#f5f9fc;border:1px solid #85c1e9;border-radius:6px;padding:10px;margin-bottom:6px;">
+            <h4 style="color:#1a5276;margin:0 0 4px 0;">🪣 24h Collection <span class="label-24h">OPTIONAL</span></h4>
+            <div class="row"><div><label>24h Urine Vol</label><input type="number" id="furstVol" value="1400"></div><div><label>Insensible Loss</label><input type="number" id="furstIns" value="800"></div></div>
+        </div>
+        <button onclick="updateAll()" class="btn-purple btn-block">🧮 Calculate Furst</button>
+        <div id="furstResult" style="margin-top:6px;"></div>
+        <div id="furstDetails" style="margin-top:4px;"></div>
+    </div>
+
+    <!-- ===== COMPREHENSIVE SECOND-LINE THERAPY SECTION ===== -->
+    <div class="card full-width" style="border-left:5px solid #c0392b; margin-top:10px; background:#fffdfd;">
+        <h2 style="color:#c0392b;">💊 Second-Line Therapy — Complete Prescribing Guide & Detailed Comparison</h2>
+        <p style="font-size:0.8em;color:#666;margin-bottom:10px;">
+            <strong>When to use:</strong> Furst ratio ≥1.0 = urine is concentrated relative to plasma → fluid restriction alone will <strong>FAIL</strong> to raise Na⁺.
+            Start one of the following agents. <span class="label-eu">ESE 2014</span> recommends <strong>Urea as first-line</strong> second-line therapy.
+        </p>
+
+        <!-- ===== SIDE-BY-SIDE DETAILED CARDS ===== -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+            
+            <!-- UREA -->
+            <div class="therapy-card" style="border-left:4px solid #8e44ad;">
+                <h4 style="color:#8e44ad;">💊 Urea <span class="label-eu">ESE 2014 PREFERRED</span></h4>
+                
+                <p style="font-size:0.78em;color:#555;margin-bottom:6px;">
+                    <strong>Drug Class:</strong> Osmotic diuretic<br>
+                    <strong>Brand:</strong> Ure-Na™ (15g packets), bulk powder<br>
+                    <strong>Mechanism:</strong> Creates osmotic gradient in renal tubules → increases free water excretion. Does NOT affect ADH. Rate limited by renal excretion — <strong>cannot cause overcorrection</strong>.
+                </p>
+
+                <div style="background:#f5f0ff;padding:10px;border-radius:6px;margin:8px 0;">
+                    <strong style="color:#5b2d8e;font-size:0.85em;">💊 Starting Dose & Administration:</strong><br>
+                    <span class="dose-tag" style="font-size:1.1em;">15 g PO BID</span> (30 g/day total)<br>
+                    <span style="font-size:0.75em;">Dissolve 15g in 30-60 mL orange juice or water. Cold juice masks bitter taste. Take with breakfast and dinner.</span>
+                </div>
+
+                <p style="font-weight:700;font-size:0.78em;margin:8px 0 2px 0;">📈 Titration:</p>
+                <ul><li>Check Na⁺ at 24-48h. If rise &lt;2-3 mmol/L: ↑ to <span class="dose-tag">30 g BID</span> (60 g/day max)</li><li>Once stable at 120-125: reduce to 15 g daily or BID</li><li>Can use <strong>long-term</strong> — no maximum duration</li></ul>
+
+                <p style="font-weight:700;font-size:0.78em;margin:8px 0 2px 0;">🔬 Monitoring:</p>
+                <ul><li>Na⁺ q6-12h initially, then daily</li><li>BUN daily (expect mild rise — therapeutic)</li><li>I/Os to confirm diuresis</li></ul>
+
+                <p style="font-weight:700;font-size:0.78em;margin:8px 0 2px 0;">🚫 Contraindications:</p>
+                <ul><li>CrCl &lt;30 mL/min</li><li>Severe liver failure</li><li>Active GI bleeding</li></ul>
+
+                <p style="font-weight:700;font-size:0.78em;margin:8px 0 2px 0;">💰 Cost:</p>
+                <ul><li><strong>$5-10/day</strong> — Inexpensive</li><li>Ure-Na™ 15g packets: ~$150-300/box of 30</li><li>Bulk powder: ~$50-100/500g</li></ul>
+
+                <div style="background:#eafaf1;padding:10px;border-radius:6px;margin-top:8px;font-size:0.78em;">
+                    <strong style="color:#1e8449;">✅ Key Advantages:</strong><br>
+                    • <strong>NO overcorrection risk</strong> — safest agent<br>
+                    • Outpatient initiation OK<br>
+                    • $5-10/day — very cost-effective<br>
+                    • <strong>EU Guidelines (ESE 2014) PREFERRED</strong><br>
+                    • Safe in pregnancy (Category B)<br>
+                    • Long-term use OK<br>
+                    • No drug interactions<br>
+                    • No REMS/special monitoring
+                </div>
+            </div>
+
+            <!-- TOLVAPTAN -->
+            <div class="therapy-card" style="border-left:4px solid #2980b9;">
+                <h4 style="color:#2980b9;">💊 Tolvaptan (Samsca™) <span class="label-warn">FDA BLACK BOX</span></h4>
+                
+                <p style="font-size:0.78em;color:#555;margin-bottom:6px;">
+                    <strong>Drug Class:</strong> Selective V2 receptor antagonist (vaptan)<br>
+                    <strong>Brand:</strong> Samsca™ (15mg, 30mg tablets)<br>
+                    <strong>Mechanism:</strong> Blocks ADH at V2 receptors in collecting ducts → <strong>pure aquaresis</strong> (water loss without electrolytes). Powerful — can cause rapid uncontrolled Na⁺ rise.
+                </p>
+
+                <div class="alert alert-red" style="font-size:0.72em;margin:8px 0;">
+                    <strong>⚠️ FDA BLACK BOX WARNING:</strong> Tolvaptan can cause <strong>rapid and excessive Na⁺ rise (>12 mmol/L/24h)</strong> → ODS (osmotic demyelination syndrome). <strong>MUST initiate in hospital.</strong> Fluid restriction during therapy dramatically increases ODS risk — <strong>LIBERALIZE FLUIDS.</strong>
+                </div>
+
+                <div style="background:#fff0f0;padding:10px;border-radius:6px;margin:8px 0;">
+                    <strong style="color:#c0392b;font-size:0.85em;">💊 Starting Dose & Administration:</strong><br>
+                    <span class="dose-tag" style="font-size:1.1em;">15 mg PO once daily</span> (morning)<br>
+                    <span style="font-size:0.75em;color:#c0392b;">Do NOT give in evening (nocturia). Do NOT split/crush tablets. <strong>LIBERALIZE fluids — allow patient to drink to thirst.</strong></span>
+                </div>
+
+                <p style="font-weight:700;font-size:0.78em;margin:8px 0 2px 0;">📈 Titration (Hospital Only):</p>
+                <ul><li>If Na⁺ rise &lt;5 at 24h: ↑ to <span class="dose-tag">30 mg daily</span></li><li>If inadequate at 48h: ↑ to <span class="dose-tag">60 mg daily</span> (max)</li><li><strong style="color:#e74c3c;">Remove all fluid restriction orders</strong></li><li>Discontinue when Na⁺ normalizes</li></ul>
+
+                <p style="font-weight:700;font-size:0.78em;margin:8px 0 2px 0;">⚠️ Critical Monitoring (Black Box):</p>
+                <ul><li>Na⁺ at <strong>4, 8, 24, 48h</strong> after each dose change</li><li>If rise >8 in 8h: <strong>STOP tolvaptan</strong></li><li>If rise >12 in 24h: <strong>STOP + D5W/DDAVP rescue</strong></li><li>LFTs: baseline, 2wk, 4wk, monthly</li></ul>
+
+                <p style="font-weight:700;font-size:0.78em;margin:8px 0 2px 0;">🚫 Contraindications:</p>
+                <ul><li>Hypovolemic hyponatremia</li><li>Anuria / CrCl &lt;10</li><li>Cirrhosis with ascites</li><li>CYP3A4 inhibitors (ketoconazole, clarithromycin, ritonavir)</li><li>Pregnancy (Cat C)</li><li>Unable to sense thirst</li></ul>
+
+                <p style="font-weight:700;font-size:0.78em;margin:8px 0 2px 0;">💰 Cost:</p>
+                <ul><li><strong>$300-500 per dose</strong> — Very expensive</li><li>Brand only — no generic</li><li>Requires prior authorization</li><li>REMS program (US)</li><li><strong>Max 30 days</strong> (FDA limit)</li></ul>
+
+                <div style="background:#ffeaea;padding:10px;border-radius:6px;margin-top:8px;font-size:0.78em;">
+                    <strong style="color:#c0392b;">⚠️ Key Risks:</strong><br>
+                    • <strong>BLACK BOX: ODS risk</strong> — hospital mandatory<br>
+                    • Hepatotoxicity — LFT monitoring required<br>
+                    • $300-500/dose — extremely expensive<br>
+                    • 30-day max duration<br>
+                    • NOT recommended by EU guidelines<br>
+                    • Multiple drug interactions (CYP3A4)<br>
+                    • Fluid restriction = ODS disaster
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== COMPREHENSIVE COMPARISON TABLE ===== -->
+        <div style="background:#f8f9fa;border-radius:8px;padding:14px;margin-top:14px;">
+            <h4 style="margin:0 0 10px 0;">📊 Urea vs Tolvaptan — Comprehensive 20-Point Comparison</h4>
+            <div style="overflow-x:auto;">
+                <table class="comparison-table">
+                    <thead>
+                        <tr><th style="width:170px;">Feature</th><th style="background:#5b2d8e;color:white;">💊 Urea</th><th style="background:#1a5276;color:white;">💊 Tolvaptan (Samsca™)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>1. Drug Class</strong></td><td>Osmotic diuretic</td><td>Selective V2 receptor antagonist (vaptan)</td></tr>
+                        <tr><td><strong>2. Mechanism</strong></td><td>Osmotic gradient in renal tubules → free water excretion. Does NOT affect ADH.</td><td>Blocks ADH at V2 receptors → pure aquaresis (water loss without electrolytes)</td></tr>
+                        <tr class="pref-row"><td><strong>3. Starting Dose</strong></td><td><span class="dose-tag">15 g PO BID</span> (30 g/day total)</td><td><span class="dose-tag">15 mg PO once daily</span> (morning)</td></tr>
+                        <tr><td><strong>4. First Titration</strong></td><td>↑ to 30 g BID (60 g/day) if no response at 24-48h</td><td>↑ to 30 mg daily if Na⁺ rise &lt;5 at 24h</td></tr>
+                        <tr><td><strong>5. Maximum Dose</strong></td><td>60 g/day (30 g BID)</td><td>60 mg/day</td></tr>
+                        <tr><td><strong>6. Maximum Duration</strong></td><td style="color:#27ae60;"><strong>No limit</strong> — long-term OK</td><td style="color:#e74c3c;"><strong>30 days</strong> (FDA limit — hepatotoxicity)</td></tr>
+                        <tr class="warn-row"><td><strong>7. Overcorrection Risk</strong></td><td style="color:#27ae60;"><strong>LOW / NONE ✅</strong><br>Rate-limited by renal excretion</td><td style="color:#e74c3c;"><strong>HIGH — FDA Black Box ⚠️</strong><br>Can cause rapid Na⁺ rise >12 mmol/L/24h</td></tr>
+                        <tr class="warn-row"><td><strong>8. Initiation Site</strong></td><td style="color:#27ae60;"><strong>Outpatient OR inpatient</strong><br>Safe for community initiation</td><td style="color:#e74c3c;"><strong>HOSPITAL ONLY</strong><br>FDA requirement — monitored setting</td></tr>
+                        <tr><td><strong>9. Na⁺ Monitoring</strong></td><td>Every 6-12 hours initially<br>Then daily when stable</td><td style="color:#e74c3c;"><strong>q4h ×24-48h</strong> after each dose change<br>Then q6-8h until stable</td></tr>
+                        <tr><td><strong>10. Additional Labs</strong></td><td>BUN (expect mild rise — therapeutic)<br>Creatinine if renal concern</td><td style="color:#e74c3c;">LFTs (ALT, AST, bilirubin) baseline + monthly<br>Risk of hepatotoxicity</td></tr>
+                        <tr class="warn-row"><td><strong>11. Fluid Management</strong></td><td><strong>CONTINUE restriction</strong><br>800-1000 mL/day target</td><td style="color:#e74c3c;"><strong>LIBERALIZE — allow thirst</strong><br>Remove all fluid restriction orders<br>Fluid restriction = ODS disaster</td></tr>
+                        <tr><td><strong>12. STOP Criteria</strong></td><td>Na⁺ normalizes<br>GI intolerance unmanageable</td><td style="color:#e74c3c;">Na⁺ rise >8 in 8h<br>Na⁺ rise >12 in 24h<br>ALT >3× ULN<br>Signs of ODS</td></tr>
+                        <tr><td><strong>13. Overcorrection Rescue</strong></td><td>Stop urea<br>Consider D5W if needed (rare)</td><td style="color:#e74c3c;"><strong>STOP tolvaptan IMMEDIATELY</strong><br>D5W bolus + DDAVP 1-2 mcg IV<br>Recheck Na⁺ q1-2h</td></tr>
+                        <tr class="pref-row"><td><strong>14. Cost (per day)</strong></td><td style="color:#27ae60;"><strong>$5-10/day</strong></td><td style="color:#e74c3c;"><strong>$300-500/day</strong></td></tr>
+                        <tr><td><strong>15. Availability</strong></td><td>Widely available<br>Ure-Na™ packets or bulk powder<br>Compounding pharmacies</td><td>Specialty pharmacy only<br>REMS program (US)<br>Not available in all countries</td></tr>
+                        <tr><td><strong>16. Drug Interactions</strong></td><td style="color:#27ae60;"><strong>None significant</strong></td><td style="color:#e74c3c;"><strong>CYP3A4 inhibitors</strong> (ketoconazole, clarithromycin, ritonavir) ↑ levels<br><strong>CYP3A4 inducers</strong> (rifampin, phenytoin) ↓ efficacy</td></tr>
+                        <tr class="pref-row"><td><strong>17. Pregnancy</strong></td><td style="color:#27ae60;"><strong>Category B</strong> — Generally safe<br>Preferred in pregnancy</td><td style="color:#e74c3c;"><strong>Category C</strong> — Contraindicated<br>Animal studies show fetal harm</td></tr>
+                        <tr><td><strong>18. Elderly</strong></td><td>Safe — no dose adjustment needed<br>Monitor BUN in renal impairment</td><td>Same dosing — higher ODS risk<br>Monitor closely</td></tr>
+                        <tr class="pref-row"><td><strong>19. Guideline Support</strong></td><td style="color:#27ae60;"><strong>🇪🇺 ESE 2014 — PREFERRED</strong><br>🇪🇺 ERA-EDTA — Recommended<br>Multiple society endorsements</td><td>🇺🇸 US Expert Consensus — Second-line<br><strong>Not recommended by EU guidelines</strong></td></tr>
+                        <tr><td><strong>20. Side Effects</strong></td><td>Bitter taste (mix with juice)<br>GI upset, nausea<br>Mild BUN elevation (expected)<br>Polyuria, thirst</td><td style="color:#e74c3c;"><strong>ODS (catastrophic, irreversible)</strong><br>Hepatotoxicity (rare liver failure)<br>Thirst, dry mouth, polyuria<br>Hypernatremia, hypotension</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ===== CLINICAL DECISION ALGORITHM ===== -->
+        <div style="background:#f8f9fa;border-radius:8px;padding:14px;margin-top:14px;">
+            <h4 style="margin:0 0 10px 0;">🩺 Clinical Decision Algorithm — Which Second-Line Agent to Choose</h4>
+            
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+                <div style="background:#eafaf1;padding:12px;border-radius:6px;font-size:0.8em;border:2px solid #27ae60;">
+                    <strong style="color:#1e8449;font-size:1.05em;">✅ Start with UREA 15g BID if:</strong>
+                    <ul style="margin:6px 0;padding-left:16px;">
+                        <li>Patient can tolerate oral intake</li>
+                        <li>No severe renal impairment (CrCl >30 mL/min)</li>
+                        <li>Outpatient management is acceptable</li>
+                        <li>Cost is a consideration ($5-10/day)</li>
+                        <li>Following European guidelines (ESE 2014)</li>
+                        <li>Pregnant or breastfeeding</li>
+                        <li>Long-term therapy anticipated (>30 days)</li>
+                        <li>Concern about overcorrection risk</li>
+                        <li>No IV access available</li>
+                    </ul>
+                    <p style="color:#1e8449;font-weight:700;margin:4px 0 0 0;">✅ This covers ~90% of SIADH patients</p>
+                </div>
+                <div style="background:#ffeaea;padding:12px;border-radius:6px;font-size:0.8em;border:2px solid #e74c3c;">
+                    <strong style="color:#c0392b;font-size:1.05em;">⚠️ Consider TOLVAPTAN 15mg daily only if:</strong>
+                    <ul style="margin:6px 0;padding-left:16px;">
+                        <li>Patient is <strong>already hospitalized</strong></li>
+                        <li>Urea has <strong>failed</strong> after 48-72h at max dose (60 g/day)</li>
+                        <li>Rapid correction is <strong>critically needed</strong> (severe symptoms)</li>
+                        <li>Patient <strong>cannot tolerate oral urea</strong> (severe GI intolerance)</li>
+                        <li>Following US guidelines and REMS requirements met</li>
+                        <li>Patient can sense and respond to thirst</li>
+                        <li>No contraindications (CYP3A4 inhibitors, liver disease, pregnancy)</li>
+                    </ul>
+                    <p style="color:#c0392b;font-weight:700;margin:4px 0 0 0;">⚠️ This covers ~10% of SIADH patients</p>
+                </div>
+            </div>
+
+            <div class="alert alert-green" style="margin-top:10px;font-size:0.82em;">
+                <strong>🩺 Clinical Pearl #1:</strong> For <strong>90% of SIADH patients</strong> with Furst ratio ≥1, start with <strong>Urea 15 g BID (30 g/day)</strong>. It is effective, safe, inexpensive (~$5-10/day), recommended by European guidelines (ESE 2014), and can be used in any setting. Reserve tolvaptan for the rare refractory case requiring hospital admission where rapid correction is critically needed.
+            </div>
+            <div class="alert alert-red" style="font-size:0.78em;margin-top:6px;">
+                <strong>⚠️ Clinical Pearl #2 (Tolvaptan Safety):</strong> If using tolvaptan, <strong>NEVER fluid restrict</strong> the patient. Liberalize fluid intake completely — allow the patient to drink freely in response to thirst. Fluid restriction during tolvaptan therapy dramatically increases the risk of ODS. Check Na⁺ q4-8h for the first 48 hours after each dose change. If Na⁺ rises >8 mmol/L in 8 hours or >12 mmol/L in 24 hours, STOP tolvaptan immediately and initiate D5W + DDAVP rescue. Remember: <strong>ODS is catastrophic and often irreversible. Prevention is the ONLY treatment.</strong>
+            </div>
+            <div class="alert alert-blue" style="font-size:0.78em;margin-top:6px;">
+                <strong>💡 Clinical Pearl #3 (Urea Practical Tips):</strong> Urea has a bitter taste. Mix with cold orange juice, apple juice, or strong-flavored beverage. Can add sugar-free sweetener or flavoring. Some patients prefer taking it with meals to reduce GI upset. If GI intolerance is significant, try dividing into 3 doses (10 g TID). The mild BUN rise (5-15 mg/dL) is therapeutic and expected — do not be alarmed. Urea can be prescribed as Ure-Na™ 15g packets (convenient but more expensive) or as bulk powder from a compounding pharmacy (less expensive).
+            </div>
+        </div>
+    </div>
+
+    <div style="text-align:center;font-size:0.65em;color:#999;margin-top:8px;">⚠️ Educational tool. Verify all doses independently. Clinical judgment required. Urea preferred per EU guidelines (ESE 2014).</div>
+</div>
+
+<script>
+var readings = {};
+var T48 = 120, N513 = 513, MH = 72;
+var strategy = 'bolus';
+var lastFurstRatio = 0;
+
+function times() { var p = [{l:'Start',h:0},{l:'20 min',h:0.33}]; for (var i=1; i<=MH; i++) { var s=''; if(i===24) s=' (D1)'; if(i===48) s=' (D2)'; if(i===72) s=' (D3)'; p.push({l:i+'h'+s, h:i}); } return p; }
+var TMS = times();
+
+function gv(id) { var e=document.getElementById(id); return e?(parseFloat(e.value)||0):0; }
+function na0() { return parseFloat(document.getElementById('naSlider').value); }
+function tbw() { var s=document.getElementById('sex').value, a=gv('age')||58, w=gv('weight')||62; if(w<=0) return 31; return (s==='male'?(a<65?0.6:0.5):(a<65?0.5:0.45))*w; }
+function lims() { return document.getElementById('timing').value==='acute'?{d1:12,d2:10,h:1}:{d1:10,d2:8,h:0.5}; }
+function rise(na,bl,t){if(t<=0||bl<=0)return 0;return((N513-na)*bl)/(t+bl);}
+
+function tgt(na,h,t,lim,bv){
+    var t72=gv('maintTarget72')||123;
+    if(h>48){var f=Math.min(1,(h-48)/24);return T48+f*(t72-T48);}
+    if(strategy==='bolus'){var d=(gv('bolusDuration')||20)/60, r=parseInt(document.getElementById('bolusRepeat')?document.getElementById('bolusRepeat').value:1); var tb2=(bv/1000)*r, br2=rise(na,tb2,t), pn=na+br2; if(h<=d)return na+(br2*h/d); return pn+((h-d)/(48-d))*(T48-pn);}
+    return na+(h/48)*(T48-na);
+}
+function mxOk(na,h,lim){if(h<=24)return na+(lim.d1*h/24);if(h<=48)return na+lim.d1+(lim.d2*(h-24)/24);return Math.min(na+lim.d1+lim.d2+(lim.d2*(h-48)/24),128);}
+function mnOk(na,h,t,lim,bv){var tt=tgt(na,h,t,lim,bv);return Math.max(na,tt-2);}
+
+function setStrategy(s) { strategy = s; document.getElementById('tabBolus').className = 'strategy-tab' + (s === 'bolus' ? ' active-bolus' : ''); document.getElementById('tabSteady').className = 'strategy-tab' + (s === 'steady' ? ' active-steady' : ''); var msg = document.getElementById('strategyMsg'); if (s === 'bolus') { msg.innerHTML = '<strong style="color:#c0392b;">🚨 BOLUS ACTIVE</strong>'; msg.className = 'alert alert-red'; } else { msg.innerHTML = '<strong style="color:#1e8449;">💧 STEADY ACTIVE</strong>'; msg.className = 'alert alert-green'; } updateAll(); }
+
+function buildMiddle() {
+    var mid = document.getElementById('middleCol'); var na = na0(), t = tbw();
+    if (strategy === 'bolus') {
+        var bv = gv('bolusVol') || 150, bd = gv('bolusDuration') || 20; var rp = parseInt(document.getElementById('bolusRepeat') ? document.getElementById('bolusRepeat').value : 1);
+        var tot = bv * rp, bl = tot / 1000; var perB = rise(na, bv / 1000, t), totR = rise(na, bl, t);
+        var post = na + totR, bHr = bd / 60, remR = T48 - post, remT = Math.max(1, 48 - bHr); var rph = remR / remT, pRate = (rph * (t + 1) * 1000) / (N513 - post); var sp = Math.max(5, Math.min(200, pRate));
+        mid.innerHTML = '<div class="card card-yellow"><h3><span class="step">1</span> Bolus Volume & Rate</h3><div class="row"><div><label>Volume (mL)</label><input type="number" id="bolusVol" value="'+bv+'" min="50" max="300" step="10"></div><div><label>Over (min)</label><input type="number" id="bolusDuration" value="'+bd+'" min="10" max="60" step="5"></div></div><div class="calc-box">ΔNa = (513−'+na.toFixed(0)+') × '+(bv/1000).toFixed(3)+' ÷ ('+t.toFixed(1)+'+'+(bv/1000).toFixed(3)+') = <strong>+'+perB.toFixed(2)+' mmol/L per '+bv+' mL</strong></div></div>'+
+        '<div class="card card-yellow"><h3><span class="step">2</span> Repeat Strategy</h3><label>Number of Boluses</label><select id="bolusRepeat"><option value="1">×1</option><option value="2" selected>×2</option><option value="3">×3</option></select><div class="calc-box">Total: '+rp+'×'+bv+' = <strong>'+tot+' mL</strong> | Rise: <strong style="color:#c0392b;">+'+totR.toFixed(2)+'</strong> | Post-bolus: <strong style="color:#c0392b;">'+post.toFixed(1)+'</strong></div></div>'+
+        '<div class="card card-yellow"><h3><span class="step">3</span> Execute & Post-Bolus Infusion</h3><button onclick="updateAll()" class="btn-red btn-block">💉 CALCULATE</button><div id="card3Result" style="margin-top:6px;"><div class="info-grid" style="margin-bottom:4px;"><div class="info-item highlight"><strong>Post-Bolus Na⁺</strong><span>'+post.toFixed(1)+'</span></div><div class="info-item highlight"><strong>Remaining</strong><span>+'+remR.toFixed(1)+'</span></div></div><div class="rate-box red">'+sp.toFixed(1)+' mL/h</div></div></div>';
+    } else {
+        var tr = T48 - na, rph = tr / 48, rate = (rph * (t + 1) * 1000) / (N513 - na), sr = Math.max(5, Math.min(200, rate));
+        mid.innerHTML = '<div class="card card-green"><h3>💧 Steady Infusion — No Bolus</h3><p style="color:#1e8449;">Linear: '+na.toFixed(1)+' → 120 @ 48h</p><div class="info-grid-3" style="margin-bottom:8px;"><div class="info-item"><strong>Start</strong><span>'+na.toFixed(1)+'</span></div><div class="info-item"><strong>48h Target</strong><span>120</span></div><div class="info-item"><strong>Rise</strong><span>+'+tr.toFixed(1)+'</span></div></div><div class="rate-box">'+sr.toFixed(1)+' mL/h</div></div>';
+    }
+}
+
+function updateAll() {
+    var na = na0(), t = tbw(), lim = lims();
+    document.getElementById('naDisplay').textContent = na.toFixed(1); document.getElementById('tbwDisplay').textContent = t.toFixed(1) + ' L';
+    document.getElementById('summaryAlert').innerHTML = '<strong>📋 Phase 1:</strong> ' + na.toFixed(1) + ' → 120 @ 48h | <strong>Phase 2:</strong> 120 → ' + (gv('maintTarget72') || 123) + ' @ 72h | <strong>Strategy:</strong> ' + (strategy === 'bolus' ? '🚨 Bolus First' : '💧 Steady') + ' | <strong>Undercorrection:</strong> ≥1 point below target';
+    document.getElementById('furstPNa').value = na.toFixed(1); document.getElementById('catchNa').value = na.toFixed(1);
+    document.getElementById('maintNa48').value = (readings[48] || T48).toFixed(1);
+    buildMiddle();
+
+    var ir = document.getElementById('infusionResult');
+    if (strategy === 'bolus') { var bv = gv('bolusVol') || 150, bd = (gv('bolusDuration') || 20) / 60; var rp = parseInt(document.getElementById('bolusRepeat') ? document.getElementById('bolusRepeat').value : 1); var post2 = na + rise(na, (bv * rp) / 1000, t); var remR2 = T48 - post2, remT2 = Math.max(1, 48 - bd); var rph2 = remR2 / remT2, rate2 = (rph2 * (t + 1) * 1000) / (N513 - post2); ir.innerHTML = '<div style="color:#c0392b;font-size:0.75em;">⚠️ Post-bolus: '+post2.toFixed(1)+'</div><div class="rate-box red">'+Math.max(5,Math.min(200,rate2)).toFixed(1)+' mL/h</div>'; }
+    else { var tr3 = T48 - na, rph3 = tr3 / 48, rate3 = (rph3 * (t + 1) * 1000) / (N513 - na); ir.innerHTML = '<div class="rate-box">'+Math.max(5,Math.min(200,rate3)).toFixed(1)+' mL/h</div>'; }
+
+    var n48 = gv('maintNa48') || T48, t72 = gv('maintTarget72') || 123, ri = t72 - n48; var md = document.getElementById('maintenanceResult');
+    if (ri > 0 && ri <= 5) { var mrph = ri / 24, mrate = (mrph * (t + 1) * 1000) / (N513 - n48); md.innerHTML = '<div>'+n48.toFixed(1)+'→'+t72.toFixed(0)+' (+'+ri.toFixed(1)+')</div><div class="rate-box green">'+Math.max(1,Math.min(50,mrate)).toFixed(1)+' mL/h</div>'; }
+
+    var cur = gv('catchNa') || na, tHr = gv('catchHr') || 12, win = parseInt(document.getElementById('catchWindow').value) || 3;
+    var bvC = strategy === 'bolus' ? (gv('bolusVol') || 150) : 0; var tgt2 = tgt(na, tHr, t, lim, bvC), def2 = tgt2 - cur; var cd = document.getElementById('catchUpResult');
+    if (def2 <= 0) { cd.innerHTML = '<span style="color:#27ae60;">✅ At or above target</span>'; }
+    else { var crph = def2 / win, crate = (crph * (t + 1) * 1000) / (N513 - cur); cd.innerHTML = '<div>Deficit: '+def2.toFixed(1)+' in '+win+'h</div><div class="rate-box">'+Math.max(5,Math.min(200,crate)).toFixed(1)+' mL/h</div>'+(def2<=3?'<div class="alert" style="background:#fef9e7;border-left:4px solid #e67e22;font-size:0.7em;">⚡ AGGRESSIVE!</div>':''); }
+
+    var uN = gv('furstUNa'), uK = gv('furstUK'), pN = gv('furstPNa'), uv = gv('furstVol'), ins = gv('furstIns'); if (pN > 0) { lastFurstRatio = (uN + uK) / pN; }
+    var fr = document.getElementById('furstResult'), fd = document.getElementById('furstDetails');
+    if (pN > 0) { var ratio = lastFurstRatio, efwc = uv > 0 ? uv * (1 - ratio) : null; var cls = ratio < 0.5 ? 'green' : ratio < 1 ? 'orange' : 'red', emo = ratio < 0.5 ? '✅' : ratio < 1 ? '⚠️' : '🛑'; fr.innerHTML = '<div style="display:flex;align-items:center;gap:10px;"><div class="big-num '+cls+'" style="min-width:100px;">'+emo+' '+ratio.toFixed(2)+'</div><div style="font-size:0.82em;"><strong>('+uN+'+'+uK+')÷'+pN+'</strong><br>'+(ratio<0.5?'Dilute — Works':ratio<1?'Borderline':'Concentrated — FAIL')+'</div></div>'; var dt = ''; if (efwc !== null) { var mf = ins + efwc; if (mf < 500) mf = 500; if (mf > 4000) mf = 4000; dt += '<div style="font-size:0.75em;">EFWC: '+efwc.toFixed(0)+' mL/d | Max Fluid: '+Math.round(mf)+' mL/d</div>'; } if (ratio >= 1) { dt += '<div class="alert alert-red" style="font-size:0.7em;">⚠️ Ratio≥1: Start Urea 15g BID or Tolvaptan 15mg — see detailed guide below</div>'; } fd.innerHTML = dt; }
+
+    var bvT = strategy === 'bolus' ? (gv('bolusVol') || 150) : 0;
+    var tb = document.getElementById('tableBody'); tb.innerHTML = '';
+    for (var i = 0; i < TMS.length; i++) {
+        var tp = TMS[i], tt = Math.round(tgt(na, tp.h, t, lim, bvT));
+        var up = Math.round(mxOk(na, tp.h, lim) * 10) / 10;
+        var lo = Math.round(mnOk(na, tp.h, t, lim, bvT));
+        var act = readings[tp.h] !== undefined ? readings[tp.h] : '';
+        var an = (act !== '' && act !== null) ? parseFloat(act) : null;
+        var delta = '—', stat = '<span style="color:#999;">⏳</span>', ord = '<span style="color:#999;">Awaiting Na⁺ measurement — enter value to generate detailed rescue orders</span>';
+        var cls = '';
+        if (an !== null && !isNaN(an)) {
+            var dlt = an - tt; delta = (dlt >= 0 ? '+' : '') + dlt.toFixed(1);
+            var over = an - up, under = lo - an;
+            var belowTarget = tt - an;
+            var isP2 = tp.h > 48;
+
+            if (isP2) {
+                if (an > 126) { stat = '<span style="color:#e74c3c;">🛑 HIGH</span>'; cls = 'row-danger'; ord = '<div class="rescue-detail rescue-over"><strong>🛑 PHASE 2:</strong> STOP 3%. D5W. DDAVP.</div>'; }
+                else if (an < 118) { stat = '<span style="color:#e67e22;">⚠️ LOW</span>'; cls = 'row-warning'; ord = '<div class="rescue-detail rescue-under">↑ rate to 122-125</div>'; }
+                else { stat = '<span style="color:#27ae60;">✅ STABLE</span>'; cls = 'row-success'; ord = '<div class="rescue-detail rescue-ok">✅ Continue</div>'; }
+            } else if (over > 0.3) {
+                stat = '<span style="color:#e74c3c;">🛑 OVER</span>'; cls = 'row-danger';
+                var d5w = Math.round(((over * t) / an) * 1000), d5h = Math.max(2, Math.ceil(d5w / 400)), d5r = Math.round(d5w / d5h);
+                ord = '<div class="rescue-detail rescue-over"><strong>🛑 ODS RESCUE — 7 STEPS:</strong><br><span class="order-step red">❶ STOP 3%</span><span class="order-step red">❷ Excess: '+an.toFixed(1)+'−'+up.toFixed(1)+' = <strong>'+over.toFixed(1)+'</strong></span><span class="order-step red">❸ D5W: ('+over.toFixed(1)+'×'+t.toFixed(1)+')÷'+an.toFixed(1)+' = <strong>'+d5w+' mL</strong> @ '+d5r+' mL/h ×'+d5h+'h</span><span class="order-step red">❹ DDAVP 1-2mcg IV</span><span class="order-step red">❺ Target: '+Math.round(an-over)+'</span><span class="order-step red">❻ Recheck q1h</span><span class="order-step red">❼ Monitor ODS ×2-6d</span></div>';
+            } else if (over > -0.8) {
+                stat = '<span style="color:#e67e22;">⚠️ NEAR</span>'; cls = 'row-warning';
+                ord = '<div class="rescue-detail rescue-under"><strong>⚠️ Approaching limit:</strong> Reduce rate 25-50%. Recheck in 1-2h.</div>';
+            } else if (belowTarget >= 1) {
+                var maxCt = Math.min(belowTarget, lim.h * 3), bvCatch = Math.min(150, Math.round((maxCt * t / N513) * 1000));
+                var brCatch = rise(an, bvCatch / 1000, t), postCatch = an + brCatch;
+                var nrCatch = Math.round(((T48 - an) * (t + 1) * 1000) / ((N513 - an) * Math.max(1, 48 - tp.h)));
+                var srCatch = Math.min(200, Math.max(5, nrCatch));
+                var agg = (belowTarget >= 1 && belowTarget <= 3), sev = (belowTarget > 5);
+                stat = '<span style="color:#e67e22;">⚠️ UNDER<br>−' + belowTarget.toFixed(0) + '</span>'; cls = 'row-warning';
+                if (sev) { ord = '<div class="rescue-detail rescue-under"><strong>⚠️ SEVERE:</strong> 150mL bolus → recheck → recalculate → ↑ rate</div>'; }
+                else if (agg) { ord = '<div class="rescue-detail rescue-under"><strong>⚡ AGGRESSIVE:</strong> Deficit: '+belowTarget.toFixed(0)+' | A: Bolus <strong>'+bvCatch+'mL</strong> (+'+brCatch.toFixed(1)+') | B: ↑ to <strong>'+srCatch+' mL/h</strong></div>'; }
+                else { ord = '<div class="rescue-detail rescue-under"><strong>⬆️ MODERATE:</strong> Bolus '+bvCatch+'mL or ↑ to '+srCatch+' mL/h</div>'; }
+            } else {
+                stat = '<span style="color:#27ae60;">✅ ON TRACK</span>'; cls = 'row-success';
+                ord = '<div class="rescue-detail rescue-ok"><strong>✅ ON TRACK:</strong> Na⁺ '+an.toFixed(1)+' within 1 point of target '+tt+'. Continue current rate.</div>';
+            }
+        }
+        tb.innerHTML += '<tr class="' + cls + '"><td><strong>' + tp.l + '</strong></td><td>' + tp.h.toFixed(2) + '</td><td style="color:#2980b9;">' + tt + '</td><td style="color:#e74c3c;">' + up.toFixed(1) + '</td><td style="color:#e67e22;">' + lo + '</td><td><input type="number" id="inp_' + tp.h.toFixed(2) + '" value="' + act + '" step="0.1" class="inp-na" onchange="saveRd(' + tp.h + ',this.value)"></td><td>' + delta + '</td><td>' + stat + '</td><td>' + ord + '</td></tr>';
+    }
+    drawGraph();
+}
+
+function saveRd(h, v) { if (v === '' || isNaN(parseFloat(v))) { delete readings[h]; } else { readings[h] = parseFloat(v); } updateAll(); }
+function clearData() { readings = {}; updateAll(); }
+
+function drawGraph() {
+    var na = na0(), t = tbw(), lim = lims(); var bv = strategy === 'bolus' ? (gv('bolusVol') || 150) : 0;
+    var svg = document.getElementById('graphSvg'); var W = 900, H = 260, margin = { top: 12, right: 20, bottom: 42, left: 40 };
+    var pw = W - margin.left - margin.right, ph = H - margin.top - margin.bottom; var naMin = na - 2, naMax = Math.max(128, na + 22);
+    function toX(h) { return margin.left + (h / MH) * pw; } function toY(v) { return margin.top + ph - ((v - naMin) / (naMax - naMin)) * ph; }
+    var html = ''; var upperPts = '';
+    for (var h = 0; h <= MH; h += 0.5) { var uv = Math.min(mxOk(na, h, lim), naMax); upperPts += toX(h) + ',' + toY(uv) + ' '; }
+    html += '<polygon points="' + upperPts + toX(MH) + ',' + toY(naMax) + ' ' + toX(0) + ',' + toY(naMax) + '" fill="rgba(231,76,60,0.06)" stroke="none"/>';
+    for (var h = 0; h <= MH; h += 12) { var gx = toX(h); html += '<line x1="' + gx + '" y1="' + margin.top + '" x2="' + gx + '" y2="' + (margin.top + ph) + '" stroke="#ecf0f1" stroke-width="0.5"/>'; }
+    html += '<line x1="' + toX(48) + '" y1="' + margin.top + '" x2="' + toX(48) + '" y2="' + (margin.top + ph) + '" stroke="#27ae60" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.5"/>';
+    function dc(getY, color, width, dash) { var d = 'M'; for (var h = 0; h <= MH; h += 0.2) { var yv = Math.max(naMin, Math.min(getY(h), naMax)); d += (h === 0 ? '' : 'L') + toX(h).toFixed(1) + ',' + toY(yv).toFixed(1) + ' '; } return '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="' + width + '" ' + (dash ? 'stroke-dasharray="' + dash + '"' : '') + ' vector-effect="non-scaling-stroke"/>'; }
+    html += dc(function(h) { return mxOk(na, h, lim); }, '#e74c3c', 2.5, '8,5');
+    html += dc(function(h) { return tgt(na, h, t, lim, bv); }, '#2980b9', 3.5, '');
+    html += dc(function(h) { return mnOk(na, h, t, lim, bv); }, '#e67e22', 2.5, '8,5');
+    var entries = []; Object.keys(readings).forEach(function(k) { var v = readings[k]; if (v && parseFloat(k) <= MH) entries.push({ h: parseFloat(k), na: v }); }); entries.sort(function(a, b) { return a.h - b.h; });
+    var ax = 0, ay = 0, first = true;
+    for (var i = 0; i < entries.length; i++) { var ex = toX(entries[i].h), ey = toY(entries[i].na); var isLast = (i === entries.length - 1), r = isLast ? 6 : 4.5, col = isLast ? '#27ae60' : '#e74c3c'; if (!first) { html += '<line x1="' + ax + '" y1="' + ay + '" x2="' + ex + '" y2="' + ey + '" stroke="#e74c3c" stroke-width="1.5" opacity="0.5"/>'; } html += '<circle cx="' + ex + '" cy="' + ey + '" r="' + r + '" fill="' + col + '" stroke="white" stroke-width="2"/>'; html += '<text x="' + (ex + 8) + '" y="' + (ey - 6) + '" font-size="9" fill="' + col + '" font-weight="bold">' + entries[i].na.toFixed(1) + '</text>'; ax = ex; ay = ey; first = false; }
+    html += '<line x1="' + margin.left + '" y1="' + (margin.top + ph) + '" x2="' + (margin.left + pw) + '" y2="' + (margin.top + ph) + '" stroke="#2c3e50" stroke-width="1.5"/>';
+    html += '<line x1="' + margin.left + '" y1="' + margin.top + '" x2="' + margin.left + '" y2="' + (margin.top + ph) + '" stroke="#2c3e50" stroke-width="1.5"/>';
+    for (var h = 0; h <= MH; h += 12) { var lx = toX(h); html += '<text x="' + lx + '" y="' + (margin.top + ph + 16) + '" text-anchor="middle" font-size="10" fill="#555">' + h + 'h</text>'; }
+    svg.innerHTML = html;
+}
+
+var ids = ['naSlider', 'sex', 'age', 'weight', 'timing', 'symptoms', 'maintTarget72'];
+for (var i = 0; i < ids.length; i++) { var el = document.getElementById(ids[i]); if (el) { el.addEventListener('input', updateAll); el.addEventListener('change', updateAll); } }
+window.onload = function() { setStrategy('bolus'); updateAll(); };
+</script>
+</body>
+</html>
